@@ -1,0 +1,5 @@
+code;name;criticality
+O;Open;0
+I;In process;2
+A;Accepted;3
+R;Rejected;1
