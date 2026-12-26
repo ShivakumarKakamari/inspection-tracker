@@ -1,0 +1,58 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "inspections",
+    "type": "application",
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": { "version": "1.0.0" },
+    "i18n": "i18n/i18n.properties",
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/inspection/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui": { "technology": "UI5", "deviceTypes": { "desktop": true, "tablet": true, "phone": true } },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": { "minUI5Version": "1.120.0", "libs": { "sap.fe.templates": {} } },
+    "models": {
+      "i18n": { "type": "sap.ui.model.resource.ResourceModel", "settings": { "bundleName": "inspections.i18n.i18n" } },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": { "operationMode": "Server", "autoExpandSelect": true, "earlyRequests": true }
+      }
+    },
+    "routing": {
+      "routes": [
+        { "pattern": ":?query:", "name": "InspectionsList", "target": "InspectionsList" },
+        { "pattern": "Inspections({key}):?query:", "name": "InspectionsDetails", "target": "InspectionsDetails" }
+      ],
+      "targets": {
+        "InspectionsList": {
+          "type": "Component", "id": "InspectionsList", "name": "sap.fe.templates.ListReport",
+          "options": { "settings": {
+            "contextPath": "/Inspections",
+            "initialLoad": "Enabled",
+            "navigation": { "Inspections": { "detail": { "route": "InspectionsDetails" } } }
+          } }
+        },
+        "InspectionsDetails": {
+          "type": "Component", "id": "InspectionsDetails", "name": "sap.fe.templates.ObjectPage",
+          "options": { "settings": {
+            "contextPath": "/Inspections",
+            "controlConfiguration": {
+              "findings/@com.sap.vocabularies.UI.v1.LineItem": {
+                "tableSettings": { "type": "ResponsiveTable", "creationMode": { "name": "Inline" } }
+              }
+            }
+          } }
+        }
+      }
+    }
+  }
+}
