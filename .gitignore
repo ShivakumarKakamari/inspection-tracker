@@ -1,0 +1,6 @@
+node_modules/
+gen/
+*.sqlite*
+.env
+.DS_Store
+.cds-services.json
